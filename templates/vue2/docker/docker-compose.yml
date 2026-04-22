@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - '8080:80'
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+
+  # 开发模式（取消注释使用）
+  # dev:
+  #   image: node:18-alpine
+  #   working_dir: /app
+  #   volumes:
+  #     - ..:/app
+  #     - node_modules:/app/node_modules
+  #   ports:
+  #     - '8080:8080'
+  #   command: npm run serve
+
+  # nginx 代理（用于本地模拟生产环境）
+  nginx:
+    image: nginx:alpine
+    ports:
+      - '3000:80'
+    volumes:
+      - ../dist:/usr/share/nginx/html
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+    profiles:
+      - preview
+
+volumes:
+  node_modules:

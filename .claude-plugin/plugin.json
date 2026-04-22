@@ -1,0 +1,10 @@
+{
+  "name": "solo-dev",
+  "description": "一人公司全流程软件开发 Plugin：Agent 角色体系 + 细粒度 Skill + 自动验证闭环",
+  "version": "0.1.0",
+  "author": {
+    "name": "magoolau"
+  },
+  "license": "MIT",
+  "keywords": ["solo-dev", "sdlc", "agent", "verification", "workflow"]
+}
